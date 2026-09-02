@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Regenerative Lab — Archivo de investigación en XR y computación espacial</title>
-<meta name="description" content="Regenerative Lab: laboratorio de investigación en realidad virtual, mixta y extendida, computación espacial, wearables y modelos 3D. Con sede en Santiago, Chile.">
+<title id="pageTitle" data-en="Regenerative Lab — Research Archive in XR and Spatial Computing">Regenerative Lab — Archivo de investigación en XR y computación espacial</title>
+<meta name="description" id="pageDesc" content="Regenerative Lab: laboratorio de investigación en realidad virtual, mixta y extendida, computación espacial, wearables y modelos 3D. Con sede en Santiago, Chile." data-en="Regenerative Lab: a research lab in virtual, mixed and extended reality, spatial computing, wearables and 3D models. Based in Santiago, Chile.">
 <meta name="theme-color" content="#0b0c09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b0c09'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23b478ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,50 +20,36 @@
 </head>
 <body>
 
-<a class="skip-link" href="#inicio">Saltar al contenido</a>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<a class="skip-link" href="#inicio" data-en="Skip to content">Saltar al contenido</a>
 <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- ================= HEADER (minimal, estilo RESN) ================= -->
 <header class="nav" id="siteNav">
   <a class="logo" href="#inicio">REGEN<span>·</span>LAB</a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="fullmenu">
-    <span class="txt-open">Menu</span><span class="txt-close">Close</span>
-  </button>
+  <div class="nav-actions">
+    <button class="lang-btn mono" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="fullmenu">
+      <span class="txt-open">Menu</span><span class="txt-close">Close</span>
+    </button>
+  </div>
 </header>
 
 <!-- ============ FULLSCREEN MENU ============ -->
 <nav class="fullmenu" id="fullmenu" aria-hidden="true">
   <div class="fullmenu-top">
     <span class="tag mono">Nav / Open</span>
-    <button class="menu-close" id="menuClose">Cerrar ✕</button>
+    <button class="menu-close" id="menuClose" data-en="Close ✕">Cerrar ✕</button>
   </div>
   <div class="fullmenu-body">
     <ul class="fullmenu-links">
-      <li><a href="#experiencias" data-preview="p-research"><span class="idx">01</span>Research</a></li>
-      <li><a href="#tecnologia" data-preview="p-tech"><span class="idx">02</span>Technology</a></li>
-      <li><a href="#laboratorio" data-preview="p-lab"><span class="idx">03</span>Lab</a></li>
-      <li><a href="#equipo" data-preview="p-team"><span class="idx">04</span>Team</a></li>
-      <li><a href="#contacto" data-preview="p-contact"><span class="idx">05</span>Contact</a></li>
+      <li><a href="#experiencias"><span class="idx">01</span>Research</a></li>
+      <li><a href="#tecnologia"><span class="idx">02</span>Technology</a></li>
+      <li><a href="#laboratorio"><span class="idx">03</span>Lab</a></li>
+      <li><a href="#equipo"><span class="idx">04</span>Team</a></li>
+      <li><a href="#contacto"><span class="idx">05</span>Contact</a></li>
     </ul>
-    <div class="fullmenu-preview" aria-hidden="true">
-      <!-- TODO: reemplazar por /assets/images/preview-*.jpg -->
-      <div class="duotone active" id="p-research"><img src="https://picsum.photos/seed/regen-nav-research/800/1000" alt="" loading="lazy"></div>
-      <div class="duotone" id="p-tech"><img src="https://picsum.photos/seed/regen-nav-tech/800/1000" alt="" loading="lazy"></div>
-      <div class="duotone" id="p-lab"><img src="https://picsum.photos/seed/regen-nav-lab/800/1000" alt="" loading="lazy"></div>
-      <div class="duotone" id="p-team"><img src="https://picsum.photos/seed/regen-nav-team/800/1000" alt="" loading="lazy"></div>
-      <div class="duotone" id="p-contact"><img src="https://picsum.photos/seed/regen-nav-contact/800/1000" alt="" loading="lazy"></div>
-      <span class="fullmenu-preview-label" id="fullmenuPreviewLabel">Research</span>
-    </div>
-  </div>
-  <div class="fullmenu-bottom">
-    <a href="mailto:hola@regenerativelab.studio">hola@regenerativelab.studio</a>
-    <div class="fullmenu-social">
-      <a href="#">Instagram</a>
-      <a href="#">LinkedIn</a>
-      <a href="#">Vimeo</a>
-    </div>
   </div>
 </nav>
 
@@ -76,9 +62,6 @@
       <div class="hero-blob hero-blob-a"></div>
       <div class="hero-blob hero-blob-b"></div>
     </div>
-    <span class="hero-meta hero-meta-tl">Santiago / Chile</span>
-    <span class="hero-meta hero-meta-tr">Research 2026</span>
-
     <div class="hero-main">
       <h1 class="hero-title">
         <span class="line-mask"><span class="line-inner">Regenerative</span></span>
@@ -86,13 +69,12 @@
       </h1>
       <div class="hero-sub">
         <p class="hero-field">Immersive Technology</p>
-        <p class="hero-tech mono">XR / Spatial Computing / Digital Worlds</p>
+        <p class="hero-tech mono">VR / MR / XR / AI / 3D</p>
       </div>
     </div>
 
     <div class="hero-foot">
-      <div class="hero-tags mono"><span>VR</span><span>MR</span><span>XR</span><span>AI</span><span>3D</span></div>
-      <div class="scroll-cue"><span class="arrow">↓</span> Desplázate</div>
+      <div class="scroll-cue"><span class="arrow">↓</span> <span data-en="Scroll">Desplázate</span></div>
     </div>
   </section>
 
@@ -101,8 +83,7 @@
     <div class="manifesto-sticky">
       <div class="manifesto-copy">
         <p class="manifesto-text">
-          La tecnología no debería<br>solo crear más.<br>
-          Debería <span class="manifesto-word" id="manifestoWord"><span class="in">regenerar</span></span>.
+          <span data-en="Technology shouldn&#8217;t<br>just create more.<br>It should ">La tecnología no debería<br>solo crear más.<br>Debería </span><span class="manifesto-word" id="manifestoWord"><span class="in">regenerar</span></span>.
         </p>
       </div>
       <div class="manifesto-device" aria-hidden="true">
@@ -116,72 +97,84 @@
     <div class="wrap">
       <div class="section-head clip-reveal">
         <p class="eyebrow">Research / Projects</p>
-        <h2>Archivo de investigación</h2>
-        <p class="lede">Cada proyecto es una entrada de investigación en curso, no un producto terminado.</p>
+        <h2 data-en="Research Archive">Archivo de investigación</h2>
+        <p class="lede" data-en="Each project is an ongoing research entry, not a finished product.">Cada proyecto es una entrada de investigación en curso, no un producto terminado.</p>
       </div>
 
       <ul class="archive-grid" id="archive">
         <li>
-          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="vr" data-id="1"
-              data-cat="Realidad Virtual" data-year="2025" data-status="live" data-hardware="Headsets VR" data-engine="Unity"
-              data-image="https://picsum.photos/seed/regen-case-01/1200/900"
-              data-title="Mundos que se habitan con el cuerpo entero, no solo con la mirada"
-              data-desc="Presencia y narrativa dentro de espacios sintéticos diseñados para responder al cuerpo completo, no solo a la vista."
-              data-tags="#vr,#narrativa,#cuerpo,#presencia">
+          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta vr" data-id="1" data-video="videos/web/proyecto_cuerpohumano.mp4" data-poster="videos/web/proyecto_cuerpohumano.jpg" data-duration="2:35"
+              data-cat="Realidad Mixta · Educación en salud" data-year="2026" data-status="live" data-hardware="Meta Quest 3 · passthrough" data-engine="Unity"
+              data-image="videos/web/proyecto_cuerpohumano.jpg"
+              data-title="Diez sistemas del cuerpo humano, explorables a tamaño real en la sala de clases"
+              data-desc="Un cuerpo humano a escala 1:1 aparece sobre el piso real del aula. Cada sistema —tegumentario, muscular, esquelético, nervioso, cardiovascular, linfático, respiratorio, digestivo, urinario y reproductor— se activa por separado, y al apuntar a una estructura se abre su ficha clínica con nombre y función."
+              data-tags="#realidad-mixta,#anatomía,#educación,#quest3"
+              data-cat-en="Mixed Reality · Health Education"
+              data-title-en="Ten human body systems, explorable at life size in the classroom"
+              data-desc-en="A full-scale human body appears on the real floor of the classroom. Each system —integumentary, muscular, skeletal, nervous, cardiovascular, lymphatic, respiratory, digestive, urinary and reproductive— activates on its own, and pointing at any structure opens its clinical card with name and function."
+              data-tags-en="#mixed-reality,#anatomy,#education,#quest3">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="5" r="5"/><circle cx="5" cy="17" r="5"/>
               <circle cx="5" cy="29" r="5"/><circle cx="5" cy="41" r="5"/>
               <circle cx="17" cy="5" r="5"/><circle cx="29" cy="5" r="5"/>
             </svg>
-            <h3 class="archive-title">Mundos que se habitan con el cuerpo entero, no solo con la mirada</h3>
-            <p class="archive-desc">Presencia y narrativa dentro de espacios sintéticos diseñados para responder al cuerpo completo.</p>
+            <h3 class="archive-title" data-en="Ten human body systems, explorable at life size in the classroom">Diez sistemas del cuerpo humano, explorables a tamaño real en la sala de clases</h3>
+            <p class="archive-desc" data-en="Life-size human body over the classroom floor: ten systems and a clinical card per structure.">Cuerpo humano a escala real sobre el aula: diez sistemas y ficha clínica por estructura.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo Inmersivo</span>
-              <span class="archive-tags mono">#vr #narrativa #cuerpo <span class="more">+1 más</span></span>
+              <span class="archive-credit mono" data-en="Health Education">Educación en salud</span>
+              <span class="archive-tags mono" data-en='#mixed-reality #anatomy #education <span class="more">+1 more</span>'>#realidad-mixta #anatomía #educación <span class="more">+1 más</span></span>
             </div>
           </button>
         </li>
 
         <li>
-          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta" data-id="2"
-              data-cat="Realidad Mixta" data-year="2025" data-status="live" data-hardware="Mixed reality headsets" data-engine="Unreal Engine"
-              data-image="https://picsum.photos/seed/regen-case-02/1200/900"
-              data-title="Instalaciones donde lo físico y lo digital se regeneran mutuamente, en tiempo real"
-              data-desc="Capas digitales que registran, persisten y responden al espacio físico en tiempo real, en instalaciones a escala de sala."
-              data-tags="#realidad-mixta,#instalaciones,#sensórica">
+          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta" data-id="2" data-video="videos/web/proyecto_mecanica_2.mp4" data-poster="videos/web/proyecto_mecanica_2.jpg" data-duration="2:34"
+              data-cat="Realidad Mixta · Mantenimiento industrial" data-year="2026" data-status="live" data-hardware="Meta Quest 3 · passthrough" data-engine="Unity"
+              data-image="videos/web/proyecto_mecanica_2.jpg"
+              data-title="Desmontaje y montaje de una bomba centrífuga, sin detener la planta real"
+              data-desc="Práctica de mantenimiento en dos fases: se desmonta la bomba sobre la mesa de trabajo y luego cada componente se consulta en su ficha técnica —motor eléctrico trifásico, rodamientos, rodete— antes de responder su pregunta. Cada acierto vuelve a montar la pieza en su sitio hasta dejar el equipo completo."
+              data-tags="#mantenimiento,#bomba-centrífuga,#capacitación,#realidad-mixta"
+              data-cat-en="Mixed Reality · Industrial Maintenance"
+              data-title-en="Disassembling and reassembling a centrifugal pump, without stopping the real plant"
+              data-desc-en="A two-phase maintenance drill: the pump is disassembled onto the workbench, then each component —three-phase electric motor, bearings, impeller— is looked up in its technical sheet before answering its question. Each correct answer reassembles the part until the equipment is whole again."
+              data-tags-en="#maintenance,#centrifugal-pump,#training,#mixed-reality">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="41" r="5"/><circle cx="17" cy="41" r="5"/>
               <circle cx="17" cy="29" r="5"/><circle cx="29" cy="29" r="5"/>
               <circle cx="29" cy="17" r="5"/><circle cx="41" cy="17" r="5"/>
               <circle cx="41" cy="5" r="5"/>
             </svg>
-            <h3 class="archive-title">Instalaciones donde lo físico y lo digital se regeneran mutuamente, en tiempo real</h3>
-            <p class="archive-desc">Capas digitales que registran, persisten y responden al espacio físico en tiempo real.</p>
+            <h3 class="archive-title" data-en="Disassembling and reassembling a centrifugal pump, without stopping the real plant">Desmontaje y montaje de una bomba centrífuga, sin detener la planta real</h3>
+            <p class="archive-desc" data-en="Disassembly and reassembly with a technical sheet and component-by-component evaluation.">Desmontaje y montaje con ficha técnica y evaluación componente por componente.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo Espacial</span>
-              <span class="archive-tags mono">#realidad-mixta #instalaciones #sensórica</span>
+              <span class="archive-credit mono" data-en="Industrial Training">Capacitación industrial</span>
+              <span class="archive-tags mono" data-en='#maintenance #centrifugal-pump #training <span class="more">+1 more</span>'>#mantenimiento #bomba-centrífuga #capacitación <span class="more">+1 más</span></span>
             </div>
           </button>
         </li>
 
         <li>
-          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="xr" data-id="3"
-              data-cat="Realidad Extendida" data-year="2024" data-status="live" data-hardware="Proyección + XR headsets" data-engine="TouchDesigner"
-              data-image="https://picsum.photos/seed/regen-case-03/1200/900"
-              data-title="Formatos híbridos para marcas, museos y eventos que se adaptan al espacio real"
-              data-desc="Escenografías extendidas que combinan proyección, sensórica y XR para adaptarse a cualquier espacio real."
-              data-tags="#xr,#eventos,#marcas,#escenografía">
+          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta 3d" data-id="3" data-video="videos/web/proyecto_veterinaria.mp4" data-poster="videos/web/proyecto_veterinaria.jpg" data-duration="0:50"
+              data-cat="Escaneo 3D · Veterinaria" data-year="2026" data-status="live" data-hardware="Creality Scan · Meta Quest 3" data-engine="Blender + Unity"
+              data-image="videos/web/proyecto_veterinaria.jpg"
+              data-title="El esqueleto de un perro, escaneado hueso por hueso y desplegado en el aula"
+              data-desc="Escaneo 3D de un esqueleto canino real, procesado en Creality Scan, ajustado en Blender y llevado a Unity. Los 73 huesos quedan identificados uno a uno: al apuntar cualquiera se abre su ficha con región, función, articulaciones y referencias clínicas como el ángulo de Norberg para displasia de cadera."
+              data-tags="#escaneo-3d,#veterinaria,#anatomía,#fotogrametría"
+              data-cat-en="3D Scanning · Veterinary"
+              data-title-en="A dog's skeleton, scanned bone by bone and deployed in the classroom"
+              data-desc-en="3D scan of a real canine skeleton, processed in Creality Scan, adjusted in Blender and brought into Unity. All 73 bones are identified one by one: pointing at any of them opens its card with region, function, joints and clinical references such as the Norberg angle for hip dysplasia."
+              data-tags-en="#3d-scanning,#veterinary,#anatomy,#photogrammetry">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="5" r="5"/><circle cx="5" cy="17" r="5"/>
               <circle cx="5" cy="29" r="5"/><circle cx="5" cy="41" r="5"/>
               <circle cx="17" cy="41" r="5"/><circle cx="29" cy="41" r="5"/>
               <circle cx="17" cy="5" r="5"/><circle cx="29" cy="5" r="5"/>
             </svg>
-            <h3 class="archive-title">Formatos híbridos para marcas, museos y eventos que se adaptan al espacio real</h3>
-            <p class="archive-desc">Escenografías extendidas que combinan proyección, sensórica y XR según el espacio.</p>
+            <h3 class="archive-title" data-en="A dog's skeleton, scanned bone by bone and deployed in the classroom">El esqueleto de un perro, escaneado hueso por hueso y desplegado en el aula</h3>
+            <p class="archive-desc" data-en="Scanned canine skeleton: 73 bones with a card, function and joints.">Esqueleto canino escaneado: 73 huesos con ficha, función y articulaciones.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo XR</span>
-              <span class="archive-tags mono">#xr #eventos #marcas <span class="more">+1 más</span></span>
+              <span class="archive-credit mono" data-en="3D Scanning">Escaneo 3D</span>
+              <span class="archive-tags mono" data-en='#3d-scanning #veterinary #anatomy <span class="more">+1 more</span>'>#escaneo-3d #veterinaria #anatomía <span class="more">+1 más</span></span>
             </div>
           </button>
         </li>
@@ -192,60 +185,72 @@
               data-image="https://picsum.photos/seed/regen-case-04/1200/900"
               data-title="Experiencias con manos libres y mirada guiada, directo desde unas gafas"
               data-desc="Interacción manos-libres y audio espacial diseñados para dispositivos glasses-first, siempre disponibles."
-              data-tags="#gafas-inteligentes,#manos-libres,#visión-asistida">
+              data-tags="#gafas-inteligentes,#manos-libres,#visión-asistida"
+              data-cat-en="Wearables · Smart Glasses"
+              data-title-en="Hands-free experiences with gaze guidance, straight from a pair of glasses"
+              data-desc-en="Hands-free interaction and spatial audio designed for always-on, glasses-first devices."
+              data-tags-en="#smart-glasses,#hands-free,#assisted-vision">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="5" r="5"/><circle cx="41" cy="5" r="5"/>
               <circle cx="5" cy="41" r="5"/><circle cx="41" cy="41" r="5"/>
               <circle cx="17" cy="17" r="5"/><circle cx="29" cy="17" r="5"/>
               <circle cx="17" cy="29" r="5"/><circle cx="29" cy="29" r="5"/>
             </svg>
-            <h3 class="archive-title">Experiencias con manos libres y mirada guiada, directo desde unas gafas</h3>
-            <p class="archive-desc">Interacción manos-libres y audio espacial para dispositivos glasses-first.</p>
+            <h3 class="archive-title" data-en="Hands-free experiences with gaze guidance, straight from a pair of glasses">Experiencias con manos libres y mirada guiada, directo desde unas gafas</h3>
+            <p class="archive-desc" data-en="Hands-free interaction and spatial audio for glasses-first devices.">Interacción manos-libres y audio espacial para dispositivos glasses-first.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo Wearables</span>
-              <span class="archive-tags mono">#gafas-inteligentes #manos-libres #visión-asistida</span>
+              <span class="archive-credit mono" data-en="Wearables Team">Equipo Wearables</span>
+              <span class="archive-tags mono" data-en="#smart-glasses #hands-free #assisted-vision">#gafas-inteligentes #manos-libres #visión-asistida</span>
             </div>
           </button>
         </li>
 
         <li>
-          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="3d" data-id="5"
-              data-cat="Modelos 3D" data-year="2025" data-status="live" data-hardware="Escáner LiDAR" data-engine="Blender + fotogrametría"
-              data-image="https://picsum.photos/seed/regen-case-05/1200/900"
-              data-title="Escaneo, fotogrametría y modelado de espacios y objetos como activos vivos"
-              data-desc="Pipelines de captura que convierten espacios y objetos reales en gemelos digitales reutilizables."
-              data-tags="#modelado-3d,#fotogrametría,#gemelos-digitales">
+          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta 3d" data-id="5" data-video="videos/web/proyecto_vasija.mp4" data-poster="videos/web/proyecto_vasija.jpg" data-duration="1:26"
+              data-cat="Patrimonio · Realidad Mixta" data-year="2026" data-status="live" data-hardware="Meta Quest 3 · passthrough" data-engine="Blender + Substance Painter + Unity"
+              data-image="videos/web/proyecto_vasija.jpg"
+              data-title="Una vasija patrimonial reconstruida en 3D y convertida en el objeto que detiene la plaga"
+              data-desc="Reconstrucción digital de una vasija patrimonial, modelada en Blender y texturizada en Substance Painter. En la experiencia se recoge del suelo real y funciona como única herramienta: cada pulso liberado desde ella repele la plaga y restaura los brotes corrompidos que crecen en la sala."
+              data-tags="#patrimonio,#realidad-mixta,#modelado-3d,#interactivo"
+              data-cat-en="Heritage · Mixed Reality"
+              data-title-en="A heritage vessel rebuilt in 3D and turned into the object that stops the blight"
+              data-desc-en="Digital reconstruction of a heritage vessel, modeled in Blender and textured in Substance Painter. In the experience it is picked up off the real floor and works as the only tool: every pulse released from it repels the blight and restores the corrupted sprouts growing in the room."
+              data-tags-en="#heritage,#mixed-reality,#3d-modeling,#interactive">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="17" cy="5" r="5"/><circle cx="5" cy="17" r="5"/>
               <circle cx="17" cy="17" r="5"/><circle cx="29" cy="17" r="5"/>
               <circle cx="17" cy="29" r="5"/>
             </svg>
-            <h3 class="archive-title">Escaneo, fotogrametría y modelado de espacios y objetos como activos vivos</h3>
-            <p class="archive-desc">Pipelines de captura que convierten espacios y objetos reales en gemelos digitales.</p>
+            <h3 class="archive-title" data-en="A heritage vessel rebuilt in 3D and turned into the object that stops the blight">Una vasija patrimonial reconstruida en 3D y convertida en el objeto que detiene la plaga</h3>
+            <p class="archive-desc" data-en="A rebuilt heritage vessel that becomes the game's tool in MR.">Una vasija patrimonial reconstruida que en MR se vuelve la herramienta del juego.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo 3D</span>
-              <span class="archive-tags mono">#modelado-3d #fotogrametría #gemelos-digitales</span>
+              <span class="archive-credit mono" data-en="Digital Heritage">Patrimonio digital</span>
+              <span class="archive-tags mono" data-en='#heritage #mixed-reality #3d-modeling <span class="more">+1 more</span>'>#patrimonio #realidad-mixta #modelado-3d <span class="more">+1 más</span></span>
             </div>
           </button>
         </li>
 
         <li>
-          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta xr" data-id="6"
-              data-cat="Interacción + sensórica" data-year="2024" data-status="live" data-hardware="Sensores de profundidad" data-engine="Notch"
-              data-image="https://picsum.photos/seed/regen-case-06/1200/900"
-              data-title="Instalaciones donde el movimiento del cuerpo se convierte en el único mando"
-              data-desc="Sistemas de tracking corporal que eliminan el control externo: el cuerpo es la única entrada."
-              data-tags="#sensórica,#interactivo,#movimiento">
+          <button class="archive-item reveal" type="button" aria-haspopup="dialog" data-cats="mixta" data-id="6" data-video="videos/web/proyecto_mecanica.mp4" data-poster="videos/web/proyecto_mecanica.jpg" data-duration="2:27"
+              data-cat="Realidad Mixta · Mecánica automotriz" data-year="2026" data-status="live" data-hardware="Meta Quest 3 · passthrough" data-engine="Unity"
+              data-image="videos/web/proyecto_mecanica.jpg"
+              data-title="Abrir el capó, sacar el motor a la mesa y volver a montarlo en el orden correcto"
+              data-desc="Práctica automotriz sobre el motor 1NZ-FE en tres fases: se abre el capó, se extrae el conjunto motor hacia la mesa de trabajo y, ya separados los componentes, se identifican, se consulta su ficha técnica y se montan en la secuencia correcta. Ocho preguntas acompañan el recorrido."
+              data-tags="#mecánica,#automotriz,#capacitación,#realidad-mixta"
+              data-cat-en="Mixed Reality · Automotive Mechanics"
+              data-title-en="Popping the hood, pulling the engine onto the bench and putting it back together in the right order"
+              data-desc-en="An automotive drill on the 1NZ-FE engine in three phases: the hood is opened, the engine assembly is pulled onto the workbench, and once the components are apart, they are identified, looked up in their technical sheet and reassembled in the correct sequence. Eight questions accompany the walkthrough."
+              data-tags-en="#mechanics,#automotive,#training,#mixed-reality">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="5" r="5"/><circle cx="17" cy="5" r="5"/>
               <circle cx="29" cy="5" r="5"/><circle cx="5" cy="17" r="5"/>
               <circle cx="5" cy="29" r="5"/><circle cx="5" cy="41" r="5"/>
             </svg>
-            <h3 class="archive-title">Instalaciones donde el movimiento del cuerpo se convierte en el único mando</h3>
-            <p class="archive-desc">Sistemas de tracking corporal que eliminan el control externo del usuario.</p>
+            <h3 class="archive-title" data-en="Popping the hood, pulling the engine onto the bench and putting it back together in the right order">Abrir el capó, sacar el motor a la mesa y volver a montarlo en el orden correcto</h3>
+            <p class="archive-desc" data-en="1NZ-FE engine: extract, identify components and reassemble in the correct sequence.">Motor 1NZ-FE: extraer, identificar componentes y montar en la secuencia correcta.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo Interacción</span>
-              <span class="archive-tags mono">#sensórica #interactivo #movimiento</span>
+              <span class="archive-credit mono" data-en="Automotive Training">Capacitación automotriz</span>
+              <span class="archive-tags mono" data-en='#mechanics #automotive #training <span class="more">+1 more</span>'>#mecánica #automotriz #capacitación <span class="more">+1 más</span></span>
             </div>
           </button>
         </li>
@@ -256,17 +261,21 @@
               data-image="https://picsum.photos/seed/regen-case-07/1200/900"
               data-title="Mundos y personajes que responden y crecen con cada persona que los visita"
               data-desc="Sistemas generativos que adaptan geometría, narrativa y personajes a cada visitante en tiempo real."
-              data-tags="#ia-generativa,#procedural,#personajes">
+              data-tags="#ia-generativa,#procedural,#personajes"
+              data-cat-en="Generative AI + XR"
+              data-title-en="Worlds and characters that respond and grow with every person who visits them"
+              data-desc-en="Generative systems that adapt geometry, narrative and characters to each visitor in real time."
+              data-tags-en="#generative-ai,#procedural,#characters">
             <svg class="archive-icon" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="5" cy="5" r="5"/><circle cx="29" cy="5" r="5"/>
               <circle cx="17" cy="17" r="5"/><circle cx="5" cy="29" r="5"/>
               <circle cx="29" cy="29" r="5"/>
             </svg>
-            <h3 class="archive-title">Mundos y personajes que responden y crecen con cada persona que los visita</h3>
-            <p class="archive-desc">Sistemas generativos que adaptan geometría, narrativa y personajes en tiempo real.</p>
+            <h3 class="archive-title" data-en="Worlds and characters that respond and grow with every person who visits them">Mundos y personajes que responden y crecen con cada persona que los visita</h3>
+            <p class="archive-desc" data-en="Generative systems that adapt geometry, narrative and characters in real time.">Sistemas generativos que adaptan geometría, narrativa y personajes en tiempo real.</p>
             <div class="archive-foot">
-              <span class="archive-credit mono">Equipo IA</span>
-              <span class="archive-tags mono">#ia-generativa #procedural #personajes</span>
+              <span class="archive-credit mono" data-en="AI Team">Equipo IA</span>
+              <span class="archive-tags mono" data-en="#generative-ai #procedural #characters">#ia-generativa #procedural #personajes</span>
             </div>
           </button>
         </li>
@@ -277,21 +286,31 @@
   <!-- ================= CASE MODAL (ficha del specimen) ================= -->
   <div class="case-modal" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
     <div class="case-modal-inner">
-      <button class="case-modal-close" id="caseModalClose" aria-label="Cerrar ficha">✕</button>
-      <div class="case-modal-visual duotone">
-        <img id="caseModalImg" src="" alt="">
-      </div>
+      <button class="case-modal-close" id="caseModalClose" aria-label="Cerrar ficha" data-aria-en="Close entry">✕</button>
       <div class="case-modal-copy">
         <p class="eyebrow" id="caseModalCat">Categoría</p>
         <h3 id="caseModalTitle">Título</h3>
         <p id="caseModalDesc">Descripción</p>
         <div class="case-modal-meta">
-          <div><span>Estado</span><b id="caseModalStatus">—</b></div>
-          <div><span>Año</span><b id="caseModalYear">—</b></div>
+          <div><span data-en="Status">Estado</span><b id="caseModalStatus">—</b></div>
+          <div><span data-en="Year">Año</span><b id="caseModalYear">—</b></div>
           <div><span>Hardware</span><b id="caseModalHardware">—</b></div>
           <div><span>Engine</span><b id="caseModalEngine">—</b></div>
         </div>
         <div class="case-modal-tags" id="caseModalTags"></div>
+      </div>
+      <div class="case-modal-visual duotone" id="caseModalVisual">
+        <img id="caseModalImg" src="" alt="">
+        <video id="caseModalVideo" playsinline muted loop preload="none"></video>
+        <div class="case-modal-videoui" id="caseModalVideoUI" hidden>
+          <button type="button" class="case-modal-playbtn" id="caseModalPlayBtn" aria-label="Reproducir o pausar el video" data-aria-en="Play or pause the video">
+            <span class="ico-pause" aria-hidden="true">❚❚</span><span class="ico-play" aria-hidden="true">▶</span>
+          </button>
+          <button type="button" class="case-modal-mutebtn" id="caseModalMuteBtn" aria-label="Activar o silenciar el audio" data-aria-en="Turn audio on or off">
+            <span class="ico-muted" aria-hidden="true">Audio off</span><span class="ico-unmuted" aria-hidden="true">Audio on</span>
+          </button>
+          <span class="case-modal-dur mono" id="caseModalDur"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -301,8 +320,8 @@
     <div class="wrap">
       <div class="section-head clip-reveal">
         <p class="eyebrow">Technology</p>
-        <h2>Clasificación de campos</h2>
-        <p class="lede">No usamos tecnología por sí sola: cada campo responde a una pregunta distinta sobre cuerpo, espacio y presencia.</p>
+        <h2 data-en="Field Classification">Clasificación de campos</h2>
+        <p class="lede" data-en="We don&#8217;t use technology for its own sake: each field answers a different question about body, space and presence.">No usamos tecnología por sí sola: cada campo responde a una pregunta distinta sobre cuerpo, espacio y presencia.</p>
       </div>
 
       <div class="tech-grid reveal">
@@ -327,21 +346,20 @@
     <div class="wrap">
       <div class="section-head clip-reveal" style="padding-top:0;">
         <p class="eyebrow">About the Lab</p>
-        <h2>Un estudio entre la naturaleza y el código</h2>
+        <h2 data-en="A studio between nature and code">Un estudio entre la naturaleza y el código</h2>
       </div>
       <div class="about-grid">
         <div class="about-visual duotone reveal">
-          <!-- TODO: reemplazar por /assets/images/equipo.jpg -->
-          <img src="https://picsum.photos/seed/regen-lab-studio/800/1000" alt="" loading="lazy">
-          <span class="duotone-tag">El equipo</span>
+          <!-- TODO: reemplazar por /assets/images/estudio.jpg -->
+          <img src="https://picsum.photos/seed/regen-lab-studio/1000/750" alt="Fachada urbana en tonos violeta, imagen de referencia del estudio" data-alt-en="Urban facade in violet tones, reference image for the studio" loading="lazy">
+          <span class="duotone-tag" data-en="The studio">El estudio</span>
         </div>
         <div class="about-copy">
-          <p class="lead reveal">Regenerative Lab explora la relación entre el cuerpo, el espacio y la tecnología. No perseguimos la novedad por sí sola: cada experiencia se diseña para dejar algo mejor de lo que encontró — más atención, más memoria, más conexión con el entorno.</p>
+          <p class="lead reveal" data-en="Regenerative Lab is a small studio working on virtual, mixed and extended reality. Most of what&#8217;s here is a prototype or an ongoing project, not a finished product.">Regenerative Lab es un estudio pequeño que trabaja en realidad virtual, mixta y extendida. La mayoría de lo que ves acá es un prototipo o un proyecto en curso, no un producto terminado.</p>
           <div class="facts reveal">
-            <div class="fact"><span>Ubicación</span><b>Santiago, Chile</b></div>
-            <div class="fact"><span>Foco</span><b>XR / Computación espacial</b></div>
-            <div class="fact"><span>Disciplinas</span><b>Diseño / Código / 3D / Investigación</b></div>
-            <div class="fact"><span>Criterio</span><b>La experiencia debe regenerar algo</b></div>
+            <div class="fact"><span data-en="Location">Ubicación</span><b>Santiago, Chile</b></div>
+            <div class="fact"><span data-en="Focus">Foco</span><b data-en="XR / Spatial computing">XR / Computación espacial</b></div>
+            <div class="fact"><span data-en="Disciplines">Disciplinas</span><b data-en="Design / Code / 3D / Research">Diseño / Código / 3D / Investigación</b></div>
           </div>
         </div>
       </div>
@@ -354,74 +372,74 @@
     <div class="wrap">
       <div class="section-head clip-reveal">
         <p class="eyebrow">Team</p>
-        <h2>Las personas del laboratorio</h2>
-        <p class="lede">Cinco perfiles que cruzan diseño, código, 3D e investigación. Pasa el cursor sobre cada retrato para ver quién está detrás.</p>
+        <h2 data-en="The people of the lab">Las personas del laboratorio</h2>
+        <p class="lede" data-en="Five profiles spanning design, code, 3D and research. Hover over each portrait to see who&#8217;s behind it.">Cinco perfiles que cruzan diseño, código, 3D e investigación. Pasa el cursor sobre cada retrato para ver quién está detrás.</p>
       </div>
 
       <ul class="team-grid">
         <!-- TODO: reemplazar src por /assets/team/<nombre>.jpg (retrato vertical 4:5) -->
         <li class="team-card reveal" tabindex="0">
           <div class="team-photo duotone">
-            <img src="https://picsum.photos/seed/regen-team-01/800/1000" alt="Retrato de Camila Ortúzar" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Retrato de Florencia Bastías" data-alt-en="Portrait of Florencia Bastías" loading="lazy">
           </div>
           <div class="team-info">
             <span class="team-idx mono">01</span>
-            <h3 class="team-name">Camila Ortúzar</h3>
-            <p class="team-role mono">Directora creativa · XR</p>
-            <p class="team-bio">Dirige la línea narrativa del laboratorio y traduce preguntas de investigación en experiencias que se habitan con el cuerpo.</p>
-            <span class="team-tags mono">#dirección #narrativa #vr</span>
+            <h3 class="team-name">Florencia Bastías</h3>
+            <p class="team-role mono" data-en="Creative Director · XR">Directora creativa · XR</p>
+            <p class="team-bio" data-en="Leads the lab&#8217;s narrative direction and translates research questions into experiences inhabited with the whole body.">Dirige la línea narrativa del laboratorio y traduce preguntas de investigación en experiencias que se habitan con el cuerpo.</p>
+            <span class="team-tags mono" data-en="#direction #narrative #vr">#dirección #narrativa #vr</span>
           </div>
         </li>
 
         <li class="team-card reveal" tabindex="0">
           <div class="team-photo duotone">
-            <img src="https://picsum.photos/seed/regen-team-02/800/1000" alt="Retrato de Matías Fuenzalida" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Retrato de Matías Fuenzalida" data-alt-en="Portrait of Matías Fuenzalida" loading="lazy">
           </div>
           <div class="team-info">
             <span class="team-idx mono">02</span>
             <h3 class="team-name">Matías Fuenzalida</h3>
-            <p class="team-role mono">Ingeniero de software espacial</p>
-            <p class="team-bio">Construye los sistemas en tiempo real: tracking, sensórica y todo lo que hace que el espacio físico responda.</p>
-            <span class="team-tags mono">#unity #unreal #sensórica</span>
+            <p class="team-role mono" data-en="Spatial Software Engineer">Ingeniero de software espacial</p>
+            <p class="team-bio" data-en="Builds the real-time systems: tracking, sensing and everything that makes physical space respond.">Construye los sistemas en tiempo real: tracking, sensórica y todo lo que hace que el espacio físico responda.</p>
+            <span class="team-tags mono" data-en="#unity #unreal #sensing">#unity #unreal #sensórica</span>
           </div>
         </li>
 
         <li class="team-card reveal" tabindex="0">
           <div class="team-photo duotone">
-            <img src="https://picsum.photos/seed/regen-team-03/800/1000" alt="Retrato de Valentina Rojas" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Retrato de Valentina Rojas" data-alt-en="Portrait of Valentina Rojas" loading="lazy">
           </div>
           <div class="team-info">
             <span class="team-idx mono">03</span>
             <h3 class="team-name">Valentina Rojas</h3>
-            <p class="team-role mono">Artista 3D · Fotogrametría</p>
-            <p class="team-bio">Escanea, modela y textura. Convierte lugares y objetos reales en gemelos digitales que siguen vivos después del proyecto.</p>
-            <span class="team-tags mono">#blender #lidar #texturas</span>
+            <p class="team-role mono" data-en="3D Artist · Photogrammetry">Artista 3D · Fotogrametría</p>
+            <p class="team-bio" data-en="Scans, models and textures. Turns real places and objects into digital twins that stay alive after the project ends.">Escanea, modela y textura. Convierte lugares y objetos reales en gemelos digitales que siguen vivos después del proyecto.</p>
+            <span class="team-tags mono" data-en="#blender #lidar #textures">#blender #lidar #texturas</span>
           </div>
         </li>
 
         <li class="team-card reveal" tabindex="0">
           <div class="team-photo duotone">
-            <img src="https://picsum.photos/seed/regen-team-04/800/1000" alt="Retrato de Ignacio Bravo" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Retrato de Ignacio Bravo" data-alt-en="Portrait of Ignacio Bravo" loading="lazy">
           </div>
           <div class="team-info">
             <span class="team-idx mono">04</span>
             <h3 class="team-name">Ignacio Bravo</h3>
-            <p class="team-role mono">Investigador en IA generativa</p>
-            <p class="team-bio">Explora modelos que adaptan mundos y personajes a cada visitante, sin que la experiencia pierda su intención.</p>
-            <span class="team-tags mono">#ia #procedural #on-device</span>
+            <p class="team-role mono" data-en="Generative AI Researcher">Investigador en IA generativa</p>
+            <p class="team-bio" data-en="Explores models that adapt worlds and characters to each visitor, without the experience losing its intent.">Explora modelos que adaptan mundos y personajes a cada visitante, sin que la experiencia pierda su intención.</p>
+            <span class="team-tags mono" data-en="#ai #procedural #on-device">#ia #procedural #on-device</span>
           </div>
         </li>
 
         <li class="team-card reveal" tabindex="0">
           <div class="team-photo duotone">
-            <img src="https://picsum.photos/seed/regen-team-05/800/1000" alt="Retrato de Antonia Lagos" loading="lazy">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Retrato de Antonia Lagos" data-alt-en="Portrait of Antonia Lagos" loading="lazy">
           </div>
           <div class="team-info">
             <span class="team-idx mono">05</span>
             <h3 class="team-name">Antonia Lagos</h3>
-            <p class="team-role mono">Diseñadora de interacción</p>
-            <p class="team-bio">Define cómo se entra, se toca y se sale de cada experiencia: manos libres, mirada guiada y accesibilidad primero.</p>
-            <span class="team-tags mono">#ux #wearables #accesibilidad</span>
+            <p class="team-role mono" data-en="Interaction Designer">Diseñadora de interacción</p>
+            <p class="team-bio" data-en="Defines how you enter, touch and exit each experience: hands-free, gaze-guided and accessibility first.">Define cómo se entra, se toca y se sale de cada experiencia: manos libres, mirada guiada y accesibilidad primero.</p>
+            <span class="team-tags mono" data-en="#ux #wearables #accessibility">#ux #wearables #accesibilidad</span>
           </div>
         </li>
       </ul>
@@ -432,13 +450,8 @@
   <section id="contacto" class="cta-section">
     <div class="wrap reveal">
       <p class="eyebrow" style="color:var(--bone-dim);">Contact</p>
-      <h2>¿Tienes algo que valga la pena explorar?</h2>
-      <a class="cta-email" data-cursor="Escribir" href="mailto:hola@regenerativelab.studio">hola@regenerativelab.studio</a>
-      <div class="cta-foot">
-        <a href="#">Instagram</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Vimeo</a>
-      </div>
+      <h2 data-en="Got a project in mind?">¿Tienes un proyecto en mente?</h2>
+      <a class="cta-email" data-cursor="Escribir" data-cursor-en="Write" href="mailto:hola@regenerativelab.studio">hola@regenerativelab.studio</a>
     </div>
   </section>
 
@@ -450,26 +463,21 @@
     <div class="footer-grid">
       <div>
         <a class="footer-logo" href="#inicio">REGEN<span>·</span>LAB</a>
-        <p class="footer-tag">Tecnología que regenera: experiencias en VR, realidad mixta y extendida, wearables y modelos 3D.</p>
-        <div class="footer-social">
-          <a href="#">Instagram</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Vimeo</a>
-        </div>
+        <p class="footer-tag" data-en="Technology that regenerates: experiences in VR, mixed and extended reality, wearables and 3D models.">Tecnología que regenera: experiencias en VR, realidad mixta y extendida, wearables y modelos 3D.</p>
       </div>
       <div>
-        <h4>Navegación</h4>
+        <h4 data-en="Navigation">Navegación</h4>
         <ul>
-          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#inicio" data-en="Home">Inicio</a></li>
           <li><a href="#experiencias">Research</a></li>
           <li><a href="#tecnologia">Technology</a></li>
           <li><a href="#laboratorio">Lab</a></li>
-          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#equipo" data-en="Team">Equipo</a></li>
           <li><a href="#contacto">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contacto</h4>
+        <h4 data-en="Contact">Contacto</h4>
         <ul>
           <li><a href="mailto:hola@regenerativelab.studio">hola@regenerativelab.studio</a></li>
         </ul>

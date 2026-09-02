@@ -8,6 +8,8 @@
   var fine = window.matchMedia('(pointer: fine)').matches;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+  var currentLang = localStorage.getItem('regenlab-lang') === 'en' ? 'en' : 'es';
+  var langListeners = [];
 
   /* ================= CURSOR ================= */
   var cursorDot, cursorRing, cursorLabel;
@@ -53,35 +55,68 @@
     fullmenu.classList.add('open');
     fullmenu.setAttribute('aria-hidden','false');
     menuBtn.setAttribute('aria-expanded','true');
+    nav.classList.add('menu-open');
     document.body.style.overflow = 'hidden';
   }
   function closeMenu(){
     fullmenu.classList.remove('open');
     fullmenu.setAttribute('aria-hidden','true');
     menuBtn.setAttribute('aria-expanded','false');
+    nav.classList.remove('menu-open');
     document.body.style.overflow = '';
   }
   menuBtn.addEventListener('click', function(){
     fullmenu.classList.contains('open') ? closeMenu() : openMenu();
   });
   menuClose.addEventListener('click', closeMenu);
-  var menuLinks = fullmenu.querySelectorAll('a[data-preview]');
-  var previewEls = fullmenu.querySelectorAll('.fullmenu-preview .duotone');
-  var previewLabel = document.getElementById('fullmenuPreviewLabel');
-  menuLinks.forEach(function(a){
+  fullmenu.querySelectorAll('.fullmenu-links a').forEach(function(a){
     a.addEventListener('click', closeMenu);
-    a.addEventListener('mouseenter', function(){
-      var target = a.getAttribute('data-preview');
-      previewEls.forEach(function(p){ p.classList.toggle('active', p.id === target); });
-      previewLabel.textContent = a.textContent.replace(/^\d+/, '').trim();
-    });
-    a.addEventListener('focus', function(){ a.dispatchEvent(new Event('mouseenter')); });
   });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && fullmenu.classList.contains('open')) closeMenu(); });
 
   window.addEventListener('scroll', function(){
     nav.classList.toggle('scrolled', window.scrollY > 10);
   }, { passive:true });
+
+  /* ================= IDIOMA: ES / EN para toda la página ================= */
+  (function initLang(){
+    var langBtn = document.getElementById('langBtn');
+    if(!langBtn) return;
+
+    /* elementos de texto: capturan su HTML original en español antes de aplicar cualquier idioma */
+    var textEls = document.querySelectorAll('[data-en]');
+    textEls.forEach(function(el){ el.dataset.es = el.innerHTML; });
+
+    /* atributos: aria-label, alt y data-cursor tienen su propio par -en en el HTML */
+    var ariaEls = document.querySelectorAll('[data-aria-en]');
+    ariaEls.forEach(function(el){ el.dataset.ariaEs = el.getAttribute('aria-label') || ''; });
+    var altEls = document.querySelectorAll('[data-alt-en]');
+    altEls.forEach(function(el){ el.dataset.altEs = el.getAttribute('alt') || ''; });
+    var cursorEls = document.querySelectorAll('[data-cursor-en]');
+    cursorEls.forEach(function(el){ el.dataset.cursorEs = el.getAttribute('data-cursor') || ''; });
+
+    var pageTitle = document.getElementById('pageTitle');
+    var titleEs = pageTitle ? pageTitle.textContent : document.title;
+    var pageDesc = document.getElementById('pageDesc');
+    var descEs = pageDesc ? pageDesc.getAttribute('content') : '';
+
+    function apply(lang){
+      document.documentElement.lang = lang;
+      textEls.forEach(function(el){ el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.es; });
+      ariaEls.forEach(function(el){ el.setAttribute('aria-label', lang === 'en' ? el.dataset.ariaEn : el.dataset.ariaEs); });
+      altEls.forEach(function(el){ el.setAttribute('alt', lang === 'en' ? el.dataset.altEn : el.dataset.altEs); });
+      cursorEls.forEach(function(el){ el.setAttribute('data-cursor', lang === 'en' ? el.dataset.cursorEn : el.dataset.cursorEs); });
+      if(pageTitle){ document.title = lang === 'en' ? pageTitle.dataset.en : titleEs; }
+      if(pageDesc){ pageDesc.setAttribute('content', lang === 'en' ? pageDesc.dataset.en : descEs); }
+      langBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+      langBtn.setAttribute('aria-label', lang === 'es' ? 'Switch to English' : 'Cambiar a español');
+      localStorage.setItem('regenlab-lang', lang);
+      currentLang = lang;
+      langListeners.forEach(function(fn){ fn(lang); });
+    }
+    langBtn.addEventListener('click', function(){ apply(currentLang === 'es' ? 'en' : 'es'); });
+    apply(currentLang);
+  })();
 
   /* ================= HERO: entrada escalonada ================= */
   var hero = document.querySelector('.hero');
@@ -92,9 +127,13 @@
     var section = document.querySelector('.manifesto');
     var wordEl = document.getElementById('manifestoWord');
     if(!section || !wordEl || reduced) return;
-    var words = ['regenerar','reconectar','reimaginar','reconstruir'];
+    var words = {
+      es: ['regenerar','reconectar','reimaginar','reconstruir'],
+      en: ['regenerate','reconnect','reimagine','rebuild']
+    };
     var idx = 0;
     var current = wordEl.querySelector('span');
+    current.textContent = words[currentLang][idx];
 
     function setWord(newIdx){
       if(newIdx === idx) return;
@@ -103,18 +142,20 @@
       outEl.classList.remove('in'); outEl.classList.add('out');
       var span = document.createElement('span');
       span.className = 'in';
-      span.textContent = words[idx];
+      span.textContent = words[currentLang][idx];
       wordEl.appendChild(span);
       current = span;
       setTimeout(function(){ if(outEl.parentNode) outEl.parentNode.removeChild(outEl); }, 400);
     }
+    langListeners.push(function(lang){ current.textContent = words[lang][idx]; });
 
     function onScroll(){
       var r = section.getBoundingClientRect();
       var total = section.offsetHeight - window.innerHeight;
       if(total <= 0) return;
       var progress = clamp(-r.top / total, 0, 1);
-      var newIdx = Math.min(words.length - 1, Math.floor(progress * words.length));
+      var count = words.es.length;
+      var newIdx = Math.min(count - 1, Math.floor(progress * count));
       setWord(newIdx);
     }
     window.addEventListener('scroll', onScroll, { passive:true });
@@ -136,34 +177,103 @@
   var caseModalHardware = document.getElementById('caseModalHardware');
   var caseModalEngine = document.getElementById('caseModalEngine');
   var caseModalTags = document.getElementById('caseModalTags');
+  var caseModalVideo = document.getElementById('caseModalVideo');
+  var caseModalVideoUI = document.getElementById('caseModalVideoUI');
+  var caseModalPlayBtn = document.getElementById('caseModalPlayBtn');
+  var caseModalMuteBtn = document.getElementById('caseModalMuteBtn');
+  var caseModalDur = document.getElementById('caseModalDur');
+  var caseModalVisual = document.getElementById('caseModalVisual');
+  var caseModalInner = caseModal.querySelector('.case-modal-inner');
   var lastFocusedEntry = null;
 
-  function openCase(entry){
-    lastFocusedEntry = entry;
-    var d = entry.dataset;
-    caseModalImg.src = d.image || '';
-    caseModalCat.textContent = d.cat;
-    caseModalTitle.textContent = d.title;
-    caseModalDesc.textContent = d.desc;
-    caseModalStatus.textContent = d.status === 'live' ? 'Disponible ahora' : 'En desarrollo';
+  /* marca las entradas que tienen video para distinguirlas en la grilla */
+  entries.forEach(function(entry){
+    if(entry.dataset.video){
+      entry.classList.add('has-video');
+      var badge = document.createElement('span');
+      badge.className = 'archive-videobadge mono';
+      badge.setAttribute('aria-hidden','true');
+      badge.textContent = 'REC ' + (entry.dataset.duration || '');
+      entry.appendChild(badge);
+    }
+  });
+
+  /* carga el video de la entrada en el modal; si no hay, muestra la imagen */
+  function loadCaseMedia(d){
+    if(d.video){
+      caseModalVisual.classList.add('is-video');
+      if(d.poster) caseModalVideo.poster = d.poster; else caseModalVideo.removeAttribute('poster');
+      caseModalVideo.src = d.video;
+      caseModalVideo.muted = true;
+      caseModalVideo.load();
+      caseModalDur.textContent = d.duration || '';
+      caseModalVideoUI.hidden = false;
+      var play = caseModalVideo.play();
+      if(play && play.catch) play.catch(function(){ /* autoplay bloqueado: queda en pausa */ });
+      syncVideoUI();
+    } else {
+      caseModalVisual.classList.remove('is-video');
+      caseModalVideoUI.hidden = true;
+      caseModalVideo.pause();
+      caseModalVideo.removeAttribute('src');
+      caseModalVideo.load();
+    }
+  }
+  function syncVideoUI(){
+    caseModalVisual.classList.toggle('is-paused', caseModalVideo.paused);
+    caseModalVisual.classList.toggle('is-muted', caseModalVideo.muted);
+  }
+  caseModalPlayBtn.addEventListener('click', function(){
+    caseModalVideo.paused ? caseModalVideo.play() : caseModalVideo.pause();
+  });
+  caseModalMuteBtn.addEventListener('click', function(){
+    caseModalVideo.muted = !caseModalVideo.muted;
+    syncVideoUI();
+  });
+  caseModalVideo.addEventListener('play', syncVideoUI);
+  caseModalVideo.addEventListener('pause', syncVideoUI);
+
+  function fillCaseText(d){
+    var en = currentLang === 'en';
+    caseModalCat.textContent = (en && d.catEn) || d.cat;
+    caseModalTitle.textContent = (en && d.titleEn) || d.title;
+    caseModalDesc.textContent = (en && d.descEn) || d.desc;
+    caseModalStatus.textContent = d.status === 'live'
+      ? (en ? 'Available now' : 'Disponible ahora')
+      : (en ? 'In development' : 'En desarrollo');
     caseModalYear.textContent = d.year;
     caseModalHardware.textContent = d.hardware;
     caseModalEngine.textContent = d.engine;
     caseModalTags.innerHTML = '';
-    d.tags.split(',').forEach(function(t){
+    var tags = ((en && d.tagsEn) || d.tags).split(',');
+    tags.forEach(function(t){
       var span = document.createElement('span');
       span.textContent = t;
       caseModalTags.appendChild(span);
     });
+  }
+  function openCase(entry){
+    lastFocusedEntry = entry;
+    var d = entry.dataset;
+    caseModalImg.src = d.image || '';
+    loadCaseMedia(d);
+    fillCaseText(d);
+    caseModalInner.scrollTop = 0;
     caseModal.classList.add('open');
     caseModal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
     caseModalClose.focus();
   }
+  langListeners.push(function(){
+    if(caseModal.classList.contains('open') && lastFocusedEntry) fillCaseText(lastFocusedEntry.dataset);
+  });
   function closeCase(){
     caseModal.classList.remove('open');
     caseModal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
+    caseModalVideo.pause();
+    caseModalVideo.removeAttribute('src');
+    caseModalVideo.load();
     if(lastFocusedEntry) lastFocusedEntry.focus();
   }
   entries.forEach(function(entry){
@@ -192,25 +302,28 @@
     var tag = document.querySelector('.tech-detail-tag');
     var desc = document.getElementById('techDetailDesc');
     var data = {
-      vr: { tag:'Virtual Reality', desc:'Entornos completamente sintéticos diseñados para la presencia total del cuerpo.' },
-      mr: { tag:'Mixed Reality', desc:'Capas digitales que conviven y persisten en el espacio físico real.' },
-      xr: { tag:'Extended Reality', desc:'El espectro completo entre lo físico y lo virtual, según el contexto de cada proyecto.' },
-      ai: { tag:'Artificial Intelligence', desc:'Visión por computadora, generación y comprensión de escena en tiempo real.' },
-      '3d': { tag:'Digital Worlds', desc:'Escaneo, fotogrametría y mundos construidos a escala real.' },
-      wearables: { tag:'Spatial Interfaces', desc:'Gafas y dispositivos que llevan el cómputo puesto, siempre disponibles.' }
+      vr: { tag:'Virtual Reality', desc:'Entornos completamente sintéticos diseñados para la presencia total del cuerpo.', descEn:'Fully synthetic environments designed for the full presence of the body.' },
+      mr: { tag:'Mixed Reality', desc:'Capas digitales que conviven y persisten en el espacio físico real.', descEn:'Digital layers that coexist with and persist in real physical space.' },
+      xr: { tag:'Extended Reality', desc:'El espectro completo entre lo físico y lo virtual, según el contexto de cada proyecto.', descEn:'The full spectrum between the physical and the virtual, shaped by each project’s context.' },
+      ai: { tag:'Artificial Intelligence', desc:'Visión por computadora, generación y comprensión de escena en tiempo real.', descEn:'Computer vision, generation and real-time scene understanding.' },
+      '3d': { tag:'Digital Worlds', desc:'Escaneo, fotogrametría y mundos construidos a escala real.', descEn:'Scanning, photogrammetry and worlds built at real-world scale.' },
+      wearables: { tag:'Spatial Interfaces', desc:'Gafas y dispositivos que llevan el cómputo puesto, siempre disponibles.', descEn:'Glasses and devices that wear the computing itself, always available.' }
     };
+    var activeKey = 'vr';
     function setActive(key){
       var d = data[key];
       if(!d) return;
+      activeKey = key;
       rows.forEach(function(r){ r.classList.toggle('active', r.dataset.tech === key); });
       tag.textContent = d.tag;
-      desc.textContent = d.desc;
+      desc.textContent = currentLang === 'en' ? d.descEn : d.desc;
     }
     rows.forEach(function(row){
       row.addEventListener('mouseenter', function(){ if(fine) setActive(row.dataset.tech); });
       row.addEventListener('click', function(){ setActive(row.dataset.tech); });
       row.addEventListener('focus', function(){ setActive(row.dataset.tech); });
     });
+    langListeners.push(function(){ setActive(activeKey); });
   })();
 
   /* ================= DEVICE: Meta Quest 3 → Meta Ray-Ban (modelos reales, giran con el scroll) ================= */
