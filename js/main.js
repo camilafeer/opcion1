@@ -190,11 +190,6 @@
   entries.forEach(function(entry){
     if(entry.dataset.video){
       entry.classList.add('has-video');
-      var badge = document.createElement('span');
-      badge.className = 'archive-videobadge mono';
-      badge.setAttribute('aria-hidden','true');
-      badge.textContent = 'REC ' + (entry.dataset.duration || '');
-      entry.appendChild(badge);
     }
   });
 
